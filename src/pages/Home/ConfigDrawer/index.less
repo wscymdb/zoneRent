@@ -1,0 +1,41 @@
+.drawer-section {
+  .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+
+  .metro-checkbox-group {
+    width: 100%;
+  }
+
+  .checkbox-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    padding: 8px 0;
+
+    .checkbox-item {
+      display: flex;
+      align-items: center;
+
+      .ant-checkbox-wrapper {
+        display: flex;
+        align-items: center;
+        font-size: 14px;
+        color: #333;
+      }
+
+      .line-tag {
+        display: inline-block;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        margin-right: 8px;
+        vertical-align: middle;
+        box-shadow: 0 0 2px rgba(0, 0, 0, 0.2);
+      }
+    }
+  }
+}

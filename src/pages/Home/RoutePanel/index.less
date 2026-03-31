@@ -1,0 +1,204 @@
+.route-panel-container {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  z-index: 1000;
+  width: 48px;
+  height: 48px;
+
+  .mini-trigger-wrapper {
+    position: absolute;
+    top: 0;
+    right: 0;
+    z-index: 11;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.3s ease;
+    
+    &.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+  }
+
+  &.is-collapsed {
+    .route-panel {
+      width: 48px;
+      height: 48px;
+      padding: 0;
+      opacity: 0;
+      pointer-events: none;
+      transform-origin: top right;
+      transform: scale(0.6);
+    }
+  }
+}
+
+.route-panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 340px;
+  max-height: calc(100vh - 48px);
+  padding: 18px;
+  border-radius: 18px;
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+  display: flex;
+  flex-direction: column;
+  transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+  overflow-y: auto;
+  user-select: none;
+  transform-origin: top right;
+  z-index: 10;
+
+  // 毛玻璃效果 (Apple Style)
+  &.glass-morphism {
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(16px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.45);
+  }
+
+  .panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+
+    h3 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 600;
+      color: #1a1a1a;
+      letter-spacing: 0.5px;
+    }
+    
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+  }
+
+  .route-inputs {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    .input-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.5);
+      padding: 4px 8px;
+      border-radius: 10px;
+      border: 1px solid rgba(0, 0, 0, 0.05);
+
+      .point-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        flex-shrink: 0;
+
+        &.origin {
+          background: #52c41a;
+          box-shadow: 0 0 8px rgba(82, 196, 26, 0.4);
+        }
+
+        &.destination {
+          background: #f5222d;
+          box-shadow: 0 0 8px rgba(245, 34, 45, 0.4);
+        }
+      }
+
+      .search-select {
+        flex: 1;
+        
+        .ant-select-selector {
+          background: transparent !important;
+          border: none !important;
+          box-shadow: none !important;
+          padding: 0 !important;
+        }
+      }
+
+      .ant-btn {
+        background: transparent;
+        border: none;
+        color: #666;
+        
+        &:hover {
+          color: #1890ff;
+          background: rgba(24, 144, 255, 0.05);
+        }
+        
+        &.ant-btn-primary {
+          color: #fff;
+          background: #1890ff;
+        }
+      }
+    }
+  }
+
+  .config-section {
+    .ant-slider {
+      margin: 8px 6px 14px;
+    }
+    
+    .glass-segmented {
+      background: rgba(0, 0, 0, 0.03);
+      padding: 2px;
+      border-radius: 8px;
+      
+      .ant-segmented-item-selected {
+        background: #fff;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      }
+    }
+  }
+
+  .glass-button {
+    height: 44px;
+    border-radius: 10px;
+    font-weight: 500;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    border: none;
+    background: #0f172a; // slate-900 icon
+    color: #fff;
+    
+    &:hover {
+      background: #1e293b;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+    }
+    
+    &:active {
+      transform: translateY(0);
+    }
+  }
+}
+
+// 最小化状态图标样式
+.route-panel-mini {
+  width: 48px !important;
+  height: 48px !important;
+  border-radius: 14px !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.8) !important;
+  backdrop-filter: blur(12px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.5) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12) !important;
+  color: #1890ff !important;
+  transition: all 0.3s ease;
+
+  &:hover {
+    transform: scale(1.1);
+    background: #fff !important;
+  }
+}
+
+// 隐藏滚动条
+.route-panel::-webkit-scrollbar {
+  display: none;
+}

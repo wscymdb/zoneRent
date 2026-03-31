@@ -1,0 +1,131 @@
+.amap-page {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  margin: 0;
+  padding: 0;
+  background-color: #f0f2f5;
+  overflow: hidden;
+
+  .ai-drawer {
+    .ant-drawer-body {
+      padding: 16px;
+      background: #fdfdfd;
+    }
+  }
+
+  .ai-suggestion-card {
+    transition: all 0.3s;
+    border-radius: 12px;
+    
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+  }
+
+  .system-config-btn {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 1001;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    
+    // 默认收起：露出一个小边
+    margin-left: -32px; 
+    
+    &:hover {
+      margin-left: 0;
+    }
+
+    .ant-btn {
+      width: 48px;
+      height: 48px;
+      padding: 0;
+      border-radius: 0 10px 10px 0;
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-left: none;
+      box-shadow: 4px 0 15px rgba(0, 0, 0, 0.08);
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 8px;
+      
+      &:hover, &:focus {
+        background: #f8fafc;
+        color: #1e293b;
+      }
+
+      .anticon {
+        font-size: 18px;
+      }
+    }
+  }
+}
+
+// 房源 Marker 样式
+.rent-marker {
+  width: 28px;
+  height: 28px;
+  background: #fff;
+  border-radius: 50% 50% 50% 0; // 水滴/圆锥形
+  transform: rotate(-45deg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+  border: 2px solid #1890ff;
+  transition: all 0.3s;
+  cursor: pointer;
+
+  .marker-icon {
+    transform: rotate(45deg); // 修正图标方向
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #1890ff;
+  }
+
+  &.origin {
+    border-color: #52c41a;
+    .marker-icon { color: #52c41a; }
+  }
+
+  &.destination {
+    border-color: #f5222d;
+    .marker-icon { color: #f5222d; }
+  }
+
+  &:hover, &.active {
+    transform: rotate(-45deg) scale(1.25) translate(4px, -4px);
+    z-index: 200;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+    border-width: 3px;
+  }
+}
+
+.rent-info {
+  padding: 4px;
+  h4 { margin: 0 0 8px; font-size: 14px; font-weight: 600; color: #1a1a1a; }
+  p { margin: 4px 0; font-size: 12px; color: #666; line-height: 1.5; }
+}
+
+// 高德地图弹窗美化
+.amap-info-window {
+  .amap-info-content {
+    border-radius: 12px;
+    padding: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+  }
+}
